@@ -428,7 +428,7 @@ const systemPrompt = SYSTEM_INSTRUCTIONS + `\n\n${memoryContext}`;
 
 There are two ways to create the required Twilio services (Memory Store, Conversation Configuration, `.env` file):
 
-- **Manual**: Create resources in the [Twilio Console](https://console.twilio.com), following the [Quickstart Guide](https://www.twilio.com/docs/conversations/agent-connect/quickstart)
+- **Manual**: Create resources in the [Twilio Console](https://1console.twilio.com/), following the [Quickstart Guide](https://www.twilio.com/docs/conversations/agent-connect/quickstart)
 - **Automated**: Run the local setup wizard (opens http://localhost:8080):
 
 ```bash
