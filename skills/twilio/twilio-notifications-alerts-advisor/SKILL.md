@@ -28,7 +28,7 @@ Trigger on any of these signals:
 
 Notifications are **transactional** — triggered by a specific event or action. They are NOT marketing. This distinction matters for:
 - **Compliance:** Transactional messages have lighter consent requirements than promotional (but still need consent for some channels).
-- **Channel behavior:** Transactional SMS doesn't require A2P campaign registration in some cases (verify with current rules).
+- **Channel behavior:** US SMS from a local (10DLC) number needs A2P 10DLC registration for every use case, transactional included, regardless of volume. Unregistered sends fail with error 30034. Toll-free numbers need toll-free verification instead. One-time passcodes sent through Twilio Verify do not need your own campaign.
 - **Timing:** Notifications are event-driven (immediate or scheduled), not batch campaigns.
 
 If the developer's use case is actually promotional → redirect to `twilio-marketing-promotions-advisor`.
