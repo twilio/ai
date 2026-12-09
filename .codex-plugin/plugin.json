@@ -54,6 +54,7 @@
       "How do I register for A2P 10DLC before sending US SMS?"
     ],
     "brandColor": "#F22F46",
-    "logo": "./assets/logo.svg"
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.png"
   }
 }
