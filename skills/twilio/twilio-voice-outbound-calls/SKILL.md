@@ -284,11 +284,17 @@ This pattern gives you call control (whisper to agent before connecting, supervi
 
 ---
 
+## Check current facts before quoting them
+
+Prices, country and channel support, registration and approval timelines, throughput limits and error code meanings change often. Before you quote any of these, look them up with the `twilio__search` tool from the twilio-docs MCP server that installs with this plugin, and read the page with `twilio__retrieve`. If the docs and this skill disagree, follow the docs and name the page you used. If the docs server is not available, say the figure comes from this skill and may be out of date.
+
+---
+
 ## CANNOT
 
 - **Cannot use a private TwiML URL** — Must be publicly accessible. Use ngrok for local development only; deploy to a cloud provider for production.
 - **Cannot exceed ~4,096 characters in inline `twiml` parameter** — Use a TwiML URL for longer responses
-- **Cannot call unverified numbers on trial accounts** — Upgrade to paid or verify recipient numbers first
+- **Cannot place custom calls on a Limited trial** — Limited trial calls go only to verified numbers (up to 5), use Twilio voice templates (`Url=https://webhooks.twilio.com/v1/Voice/Template/...`) from the shared trial number, and last up to 10 minutes. Upgrade to Full access for your own TwiML and number.
 - **AMD accuracy is ~85-90%** — Expect some false positives/negatives. Tune `machineDetectionSpeechThreshold` (default 2400ms) based on your results.
 - **AMD adds latency** — `Enable` mode returns results faster but may misclassify short greetings. `DetectMessageEnd` is more accurate but adds seconds before your app can act.
 - **Cannot use AMD with SIP Trunking** — AMD is only available on calls made via the Calls API

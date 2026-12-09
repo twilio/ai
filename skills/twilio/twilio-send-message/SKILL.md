@@ -177,11 +177,17 @@ Configured on the Messaging Service, not per-message. Add both an RCS sender and
 
 ---
 
+## Check current facts before quoting them
+
+Prices, country and channel support, registration and approval timelines, throughput limits and error code meanings change often. Before you quote any of these, look them up with the `twilio__search` tool from the twilio-docs MCP server that installs with this plugin, and read the page with `twilio__retrieve`. If the docs and this skill disagree, follow the docs and name the page you used. If the docs server is not available, say the figure comes from this skill and may be out of date.
+
+---
+
 ## CANNOT
 
 - **Cannot send cross-channel in a single API call.** One `messages.create()` = one channel. For multi-channel fallback, use RCS→SMS via a Messaging Service, or implement sequencing in your app.
 - **Cannot send WhatsApp free-form outside the 24-hour service window.** Use a pre-approved template (`content_sid`). See `twilio-whatsapp-send-message`.
-- **Cannot send MMS outside US/Canada.** For international rich media, use WhatsApp or RCS.
+- **Cannot send MMS outside the US, Canada and Australia.** Australia supports MMS from long codes only, and toll-free MMS works in the US and Canada only. For rich media elsewhere, use WhatsApp or RCS.
 - **Cannot configure RCS→SMS fallback without a Messaging Service.** Raw `from` sends don't support `FallbackFrom`.
 - **Cannot guarantee delivery on any channel.** Always implement status callbacks.
 

@@ -177,7 +177,7 @@ Reference Skills:
 - twilio-sms-send-message (if SMS support channel)
 - twilio-messaging-webhooks (if inbound SMS)
 - twilio-email-send (if email channel with Twilio Account SID + Auth Token) or twilio-sendgrid-email-send (if email channel with SendGrid API key)
-- twilio-conversations-api (if omnichannel threading)
+- twilio-conversation-orchestrator (if omnichannel threading)
 - twilio-taskrouter-routing (if multi-agent routing needed)
 - twilio-conference-calls (if transfers/coaching needed)
 - twilio-call-recordings (if recording needed)

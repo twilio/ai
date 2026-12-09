@@ -296,6 +296,12 @@ ML-based monitoring that detects unusual error patterns and alerts you before th
 
 ---
 
+## Check current facts before quoting them
+
+Prices, country and channel support, registration and approval timelines, throughput limits and error code meanings change often. Before you quote any of these, look them up with the `twilio__search` tool from the twilio-docs MCP server that installs with this plugin, and read the page with `twilio__retrieve`. If the docs and this skill disagree, follow the docs and name the page you used. If the docs server is not available, say the figure comes from this skill and may be out of date.
+
+---
+
 ## CANNOT
 
 - **Cannot add a phone number to multiple Messaging Services** — A number belongs to one service at a time

@@ -1,3 +1,15 @@
+---
+name: twilio-agent-connect
+description: >
+  Connect an existing LLM agent (OpenAI Agents SDK, Bedrock, LangChain,
+  Microsoft Foundry and others) to Twilio Voice, SMS, RCS, WhatsApp and
+  Chat with the Twilio Agent Connect (TAC) SDK for Python and TypeScript.
+  Covers identity resolution, Conversation Memory, Conversation
+  Orchestrator, ConversationRelay voice mode and AI-to-human handoff. Use
+  when the user wants their own AI agent to answer calls or messages
+  through Twilio, or asks about TAC.
+---
+
 # Twilio Agent Connect
 
 ## Overview
@@ -428,7 +440,7 @@ const systemPrompt = SYSTEM_INSTRUCTIONS + `\n\n${memoryContext}`;
 
 There are two ways to create the required Twilio services (Memory Store, Conversation Configuration, `.env` file):
 
-- **Manual**: Create resources in the [Twilio Console](https://console.twilio.com), following the [Quickstart Guide](https://www.twilio.com/docs/conversations/agent-connect/quickstart)
+- **Manual**: Create resources in the [Twilio Console](https://1console.twilio.com/), following the [Quickstart Guide](https://www.twilio.com/docs/conversations/agent-connect/quickstart)
 - **Automated**: Run the local setup wizard (opens http://localhost:8080):
 
 ```bash

@@ -49,6 +49,8 @@ Verify supports SMS, voice, email, and WhatsApp — only the `channel` parameter
 
 **Step 1 — Create a Verify Service (one-time)**
 
+On a Limited trial, skip this step. Use the shared service SID shown in **Try out Verify** on [Console home](https://1console.twilio.com/go?to=/account/__account__). Trial verifications go by SMS or voice only.
+
 **Python**
 ```python
 import os
@@ -233,7 +235,7 @@ const service = await client.verify.v2.services.create({
 | 60200 | Invalid parameter | Check `to` format and `channel` value |
 | 60202 | Max check attempts reached | Issue a new verification |
 | 60203 | Max send attempts reached | Wait before retrying |
-| 60212 | Service not found | Verify `VERIFY_SERVICE_SID` is correct |
+| 60212 | Too many concurrent requests for this phone number (HTTP 429) | Stop duplicate sends to the same number, wait for the pending verification, and check for fraud traffic |
 | 60410 | Geo-permission not enabled | Enable country in Console |
 
 **Built-in protections (no custom code needed):**
@@ -246,9 +248,15 @@ const service = await client.verify.v2.services.create({
 
 ---
 
+## Check current facts before quoting them
+
+Prices, country and channel support, registration and approval timelines, throughput limits and error code meanings change often. Before you quote any of these, look them up with the `twilio__search` tool from the twilio-docs MCP server that installs with this plugin, and read the page with `twilio__retrieve`. If the docs and this skill disagree, follow the docs and name the page you used. If the docs server is not available, say the figure comes from this skill and may be out of date.
+
+---
+
 ## CANNOT
 
-- **No built-in channel fallback** — Must implement retry logic manually (e.g., SMS → voice → email). Use `channel_configuration` for WhatsApp→SMS only.
+- **Fallback covers specific paths only** — Verify falls back to SMS automatically when RCS or WhatsApp can't reach the number. The `auto` channel tries Silent Network Auth, then SMS (Pilot, ask sales for access). Fallback from SMS to voice or email is not automatic, so build that retry yourself.
 - **No webhook on verification completion** — Must poll `verification_checks`. Rate-limited: 60/min, 180/hr, 250/day.
 - **Cannot retrieve the actual code sent** — Code is never returned in any API response. By design.
 - **Sending on a new channel with the same `to` reuses the pending verification** — the same Verification SID and code are kept, just delivered over the new channel (e.g. switching `sms` → `call` for the same phone number). A different `to` (e.g. an email address) starts a separate verification. To force a fresh code on the same `to`, cancel the pending one first.

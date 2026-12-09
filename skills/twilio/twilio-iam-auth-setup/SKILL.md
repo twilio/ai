@@ -25,7 +25,7 @@ Twilio supports multiple authentication methods. For most developers: use Auth T
 ## Prerequisites
 
 - Twilio account — see `twilio-account-setup` if you don't have one
-- Access to the [Twilio Console](https://console.twilio.com)
+- Access to the [Twilio Console](https://1console.twilio.com/)
 
 ---
 

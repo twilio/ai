@@ -116,7 +116,7 @@ Attackers trigger thousands of OTP messages to premium-rate numbers, generating 
 **Layered defense:**
 1. **Twilio Verify Fraud Guard** — built-in fraud detection (enable on Verify Service)
 2. **Lookup pre-check** — call `twilio-lookup-phone-intelligence` to check line type + SMS pumping risk score before sending
-3. **Geo-permissions** — restrict SMS/voice to countries where you have customers ([Console > Messaging > Geo Permissions](https://console.twilio.com))
+3. **Geo-permissions** — restrict SMS/voice to countries where you have customers ([Console > Messaging > Geo Permissions](https://1console.twilio.com/go?to=/account/__account__/us1/sms/settings/geo-permissions))
 4. **Rate limiting** — limit verification attempts per IP, per phone number, per time window
 
 ### Geo-Permissions
@@ -149,7 +149,7 @@ Both API keys and Auth Tokens follow the same workflow:
 3. **Promote secondary to primary** — verify all traffic uses the new credential
 4. **Delete old primary** — revoke the previous credential
 
-Manage keys at: `https://console.twilio.com/account/keys-credentials/api-keys` (per account).
+Manage keys at: `https://1console.twilio.com/go?to=/account/__account__/settings/us1/api-keys/list` (per account).
 
 **Key enabler: use a secrets manager** (AWS Secrets Manager, HashiCorp Vault, etc.) to inject credentials at runtime. This makes rotation near-instantaneous with no downtime — no code changes, no redeployments. Organizations that hard-code credentials into repos, deployment scripts, or `.env` files must manually update every location before deleting the old key.
 

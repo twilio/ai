@@ -158,8 +158,8 @@ Even for simple sends. Benefits: sender pool management, geo-matching (auto-sele
 ### Rate Limiting
 - High-volume sends WILL hit 429 errors. This is expected, not a bug.
 - Implement exponential backoff with ±10% jitter in every dispatch loop.
-- Messages Per Second limits vary by number type: local phone numbers (~1 SMS/sec), toll-free (~30/sec), short code (~100/sec), RCS (100 / sec).
-- Use Messaging Services sender pool to multiply throughput across numbers.
+- Messages Per Second limits vary by number type: local phone numbers (~1 SMS/sec), toll-free (3 SMS/sec per number by default), short code (~100/sec), RCS (100 / sec). Spreading the same campaign across several toll-free numbers to go faster is not allowed by carriers.
+- Use a Messaging Services sender pool to manage several numbers. Adding numbers raises throughput only for sends outside the US and Canada. US 10DLC throughput comes from your A2P brand and campaign.
 
 ## Output Format
 

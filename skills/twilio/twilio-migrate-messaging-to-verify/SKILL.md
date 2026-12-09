@@ -206,7 +206,7 @@ Verify uses different error codes than Messaging. Map them during migration:
 | Malformed / non-E.164 number, bad param | 60200 | Fix `to` format (use Lookup) |
 | Too many sends to a number | 60203 | Back off; surface "try again later" |
 | Too many check attempts | 60202 | Issue a new verification |
-| Service SID wrong | 60212 | Check `VERIFY_SERVICE_SID` |
+| Too many concurrent requests for one number | 60212 | Stop duplicate sends to the same number, and check for fraud traffic |
 | Country not enabled | 60410 | Enable geo-permission in Console |
 | Custom message passed | 60243 | Use `custom_code` only, not a body |
 

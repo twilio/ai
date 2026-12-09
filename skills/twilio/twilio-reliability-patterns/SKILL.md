@@ -222,7 +222,7 @@ async def send_with_fallback(client, to, message, messaging_service_sid):
         pass  # Voice failed, try email
     
     # Last resort: email
-    # Use SendGrid — see twilio-sendgrid-email
+    # Send email — see twilio-email-send
     return {"channel": "email", "status": "queued"}
 ```
 
