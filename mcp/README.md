@@ -7,7 +7,7 @@ The Twilio MCP (Model Context Protocol) server provides AI coding agents with se
 ---
 ## Documentation: 
 ```
-https://docs.twilio.com/ai/mcp
+https://www.twilio.com/docs/ai/mcp
 ```
 ---
 
