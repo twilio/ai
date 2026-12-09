@@ -165,7 +165,7 @@ Reference Skills:
 - twilio-verify-send-otp (always — core verification)
 - twilio-lookup-phone-intelligence (if Level 3+ — fraud risk assessment)
 - twilio-sms-send-message (if account admin notifications)
-- twilio-sendgrid-email (if password reset emails or account admin — recommended)
+- twilio-email-send (if password reset emails or account admin — recommended)
 
 Setup Skills:
 - twilio-account-setup — if developer needs help with credentials or account structure
