@@ -23,7 +23,7 @@ description: >
 | **Max recipients/request** | 10,000 | 1,000 |
 | **Max message size** | 10MB (including attachments) | 30MB |
 | **Status tracking** | Operation resource (poll `operationLocation`) | Event Webhooks (async POST) |
-| **Console** | console.twilio.com | app.sendgrid.com |
+| **Console** | 1console.twilio.com | app.sendgrid.com |
 
 ---
 
