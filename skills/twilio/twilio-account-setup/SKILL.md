@@ -20,7 +20,13 @@ Every Twilio skill requires an active Twilio account and credentials. This skill
 
 ## Quickstart
 
-At signup you choose a plan. Recommend **Full access** unless the user says they do not want to add a credit card.
+### 1. Sign up
+
+Sign up at [twilio.com/try-twilio](https://www.twilio.com/try-twilio) and verify your email and your personal phone number.
+
+### 2. Choose a plan
+
+After signup you choose a plan. Recommend **Full access** unless the user says they do not want to add a credit card.
 
 | | Full access (recommended) | Limited trial |
 |---|---|---|
@@ -32,7 +38,7 @@ At signup you choose a plan. Recommend **Full access** unless the user says they
 
 ### Full access: build with your own number
 
-1. Sign up at [twilio.com/try-twilio](https://www.twilio.com/try-twilio) and choose **Full access**. If you started on Limited trial, [upgrade your account](https://1console.twilio.com/go?to=/account/__account__/us1/upgrade/v2).
+1. Choose **Full access**. If you started on Limited trial, [upgrade your account](https://1console.twilio.com/go?to=/account/__account__/us1/upgrade/v2).
 2. Create an API key at [Console > Settings > API keys](https://1console.twilio.com/go?to=/account/__account__/settings/us1/api-keys/list) and store it in environment variables:
 
 ```bash
@@ -81,9 +87,8 @@ console.log(`Sent: ${message.sid}`);
 
 ### Limited trial: try Twilio without a credit card
 
-1. Sign up at [twilio.com/try-twilio](https://www.twilio.com/try-twilio) and choose **Limited trial**.
-2. Verify your email and your personal phone number. That phone number becomes your first verified recipient.
-3. Open [Console home](https://1console.twilio.com/go?to=/account/__account__) and use the **Try it out** cards, or call the API with the shared trial number and a Twilio template:
+1. Choose **Limited trial**. The phone number you verified at signup becomes your first verified recipient.
+2. Open [Console home](https://1console.twilio.com/go?to=/account/__account__) and use the **Try it out** cards, or call the API with the shared trial number and a Twilio template:
 
 ```bash
 # SMS: the template name goes in Body
@@ -129,7 +134,7 @@ Some products require explicit activation:
 |---------|--------------|
 | Conversations | [Console > Conversations > Manage > Overview](https://console.twilio.com/us1/develop/conversations/manage/overview) > **Enable Conversations** |
 | Verify | [Console > Verify > Services](https://1console.twilio.com/go?to=/account/__account__/us1/verify/services) > **Create new** |
-| WhatsApp (sandbox) | [Console home > Try it out > Send a WhatsApp message](https://1console.twilio.com/go?to=/account/__account__) |
+| WhatsApp (Try it out) | [Console home > Try it out > Send a WhatsApp message](https://1console.twilio.com/go?to=/account/__account__) |
 | ConversationRelay | [Console > Voice > ConversationRelay](https://console.twilio.com/us1/voice/conversation-relay) > complete onboarding form |
 
 ### SDK Installation
@@ -194,7 +199,8 @@ twilio profiles:use my-project
 
 # Use environment variables instead of profiles
 export TWILIO_ACCOUNT_SID=ACxxxxxxxx
-export TWILIO_AUTH_TOKEN=xxxxxxxx
+export TWILIO_API_KEY=SKxxxxxxxx
+export TWILIO_API_SECRET=xxxxxxxx
 ```
 
 Precedence: `--profile` flag > environment variables > active profile.
