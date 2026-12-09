@@ -5,11 +5,11 @@ description: >
   trial limitations, getting credentials (Account SID and Auth Token), buying
   a phone number, verifying recipient numbers for trial use, SDK installation,
   first API call, subaccount management (creation, inheritance, credential
-  isolation, limits), and enabling specific products (AI Assistants,
-  Conversations, Verify, ConversationRelay, WhatsApp). Use this skill before
-  any other Twilio skill if you do not yet have a Twilio account or need to
-  enable a product. For Organization-level governance (SSO, SCIM, multi-team),
-  see `twilio-organizations-setup`.
+  isolation, limits), and enabling specific products (Conversations, Verify,
+  ConversationRelay, WhatsApp). Use this skill before any other Twilio skill
+  if you do not yet have a Twilio account or need to enable a product. For
+  Organization-level governance (SSO, SCIM, multi-team), see
+  `twilio-organizations-setup`.
 ---
 
 ## Overview
@@ -22,14 +22,14 @@ Every Twilio skill requires an active Twilio account and credentials. This skill
 
 1. Sign up at [twilio.com/try-twilio](https://www.twilio.com/try-twilio) -- enter name, email, password
 2. Verify your email and personal phone number
-3. Get your credentials from [Console > Account > API keys & tokens](https://console.twilio.com/us1/account/keys-credentials/api-keys):
+3. Get your credentials from [Console > Account > API keys & tokens](https://1console.twilio.com/go?to=/account/__account__/settings/us1/api-keys/list):
 
 ```bash
 export TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 export TWILIO_AUTH_TOKEN=your_auth_token
 ```
 
-4. Buy a phone number at [Console > Phone Numbers > Buy a number](https://console.twilio.com/us1/develop/phone-numbers/search)
+4. Buy a phone number at [Console > Phone Numbers > Buy a number](https://1console.twilio.com/go?to=/account/__account__/us1/senders-hub/list/phone-numbers/inventory)
 
 5. Install the SDK and send your first message:
 
@@ -76,7 +76,7 @@ You're ready to use any Twilio skill. Trial accounts have restrictions -- see Co
 
 Trial accounts can only send to **verified phone numbers** (up to 5 per account).
 
-1. Go to [Console > Phone Numbers > Verified Caller IDs](https://console.twilio.com/us1/develop/phone-numbers/verified-caller-ids)
+1. Go to [Console > Phone Numbers > Verified Caller IDs](https://1console.twilio.com/go?to=/account/__account__/us1/senders-hub/list/caller-id)
 2. Click **Add a new Caller ID** and verify via SMS code
 
 Verified numbers work across both messaging and voice. Remove this restriction by upgrading your account.
@@ -87,10 +87,9 @@ Some products require explicit activation:
 
 | Product | How to enable |
 |---------|--------------|
-| AI Assistants | [Console > Explore Products > AI Assistants](https://console.twilio.com/us1/develop/ai-assistants) > **Get started** |
 | Conversations | [Console > Conversations > Manage > Overview](https://console.twilio.com/us1/develop/conversations/manage/overview) > **Enable Conversations** |
 | Verify | [Console > Verify > Services](https://1console.twilio.com/go?to=/account/__account__/us1/verify/services) > **Create new** |
-| WhatsApp (sandbox) | [Console > Messaging > Try it out > Send a WhatsApp message](https://console.twilio.com/us1/develop/sms/try-it-out/whatsapp-learn) |
+| WhatsApp (sandbox) | [Console home > Try it out > Send a WhatsApp message](https://1console.twilio.com/go?to=/account/__account__) |
 | ConversationRelay | [Console > Voice > ConversationRelay](https://console.twilio.com/us1/voice/conversation-relay) > complete onboarding form |
 
 ### SDK Installation
@@ -223,7 +222,7 @@ calls = parent_client.api.accounts(subaccount.sid).calls.list()
 
 ### Upgrade from Trial
 
-1. Click **Upgrade** at the top of the Console, or go to [Console > Admin > Account billing](https://console.twilio.com/us1/admin/billing)
+1. Click **Upgrade** at the top of the Console, or go to [Upgrade your account](https://1console.twilio.com/go?to=/account/__account__/us1/upgrade/v2)
 2. Provide name, address, and payment details
 3. Your trial phone number carries over; trial balance does not
 
@@ -254,7 +253,7 @@ calls = parent_client.api.accounts(subaccount.sid).calls.list()
 - **Cannot send to unverified numbers on trial** — Only verified Caller IDs (up to 5) can receive messages or calls.
 - **Auth Token rotation invalidates ALL API keys** — This is a one-way door. Use API Keys from day one. See `twilio-security-api-auth`.
 - **API Key secrets shown only once at creation** — Store them immediately. Cannot be retrieved afterward.
-- **AI Assistants and ConversationRelay require approval** — Limited access products. Activation is not instant.
+- **ConversationRelay requires approval** — Limited access product. Activation is not instant.
 
 ---
 
