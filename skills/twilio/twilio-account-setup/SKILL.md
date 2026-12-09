@@ -5,10 +5,8 @@ description: >
   access or Limited trial), Limited trial limits, getting credentials (Account
   SID and API key), buying a phone number, verifying recipient numbers on a
   Limited trial, SDK installation, first API call, subaccount management
-  (creation, inheritance, credential isolation, limits), and enabling specific
-  products (Conversations, Verify, ConversationRelay, WhatsApp). Use this skill
-  before any other Twilio skill if you do not yet have a Twilio account or need
-  to enable a product. For Organization-level governance (SSO, SCIM,
+  (creation, inheritance, credential isolation, limits). Use this skill before
+  any other Twilio skill if you do not yet have a Twilio account. For Organization-level governance (SSO, SCIM,
   multi-team), see `twilio-organizations-setup`.
 ---
 
@@ -88,9 +86,12 @@ console.log(`Sent: ${message.sid}`);
 ### Limited trial: try Twilio without a credit card
 
 1. Choose **Limited trial**. The phone number you verified at signup becomes your first verified recipient.
-2. Open [Console home](https://1console.twilio.com/go?to=/account/__account__) and use the **Try it out** cards, or call the API with the shared trial number and a Twilio template:
+2. Open [Console home](https://1console.twilio.com/go?to=/account/__account__) and use the **Try it out** cards, or call the API with the shared trial number and a Twilio template. The Limited trial examples authenticate with your Account SID and Auth Token, both shown on Console home:
 
 ```bash
+export TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+export TWILIO_AUTH_TOKEN=your_auth_token
+
 # SMS: the template name goes in Body
 curl -X POST "https://api.twilio.com/2010-04-01/Accounts/$TWILIO_ACCOUNT_SID/Messages.json" \
   -u "$TWILIO_ACCOUNT_SID:$TWILIO_AUTH_TOKEN" \
@@ -147,17 +148,6 @@ Limited trial accounts can only send template messages and make calls to **verif
 2. Click **Add a new Caller ID** and verify via SMS code
 
 Upgrading removes this restriction.
-
-### Enable Specific Products
-
-Some products require explicit activation:
-
-| Product | How to enable |
-|---------|--------------|
-| Conversations | [Console > Conversations > Manage > Overview](https://console.twilio.com/us1/develop/conversations/manage/overview) > **Enable Conversations** |
-| Verify | [Console > Verify > Services](https://1console.twilio.com/go?to=/account/__account__/us1/verify/services) > **Create new**. Limited trial: no setup, use the shared service from **Try out Verify** on Console home. |
-| WhatsApp (Try it out) | [Console home > Try it out > Send a WhatsApp message](https://1console.twilio.com/go?to=/account/__account__) |
-| ConversationRelay | [Console > Voice > ConversationRelay](https://console.twilio.com/us1/voice/conversation-relay) > complete onboarding form |
 
 ### SDK Installation
 
@@ -327,6 +317,8 @@ Prices, country and channel support, registration and approval timelines, throug
 - **Secure credential management and API Keys:** `twilio-security-api-auth`
 - **Send your first SMS:** `twilio-sms-send-message`
 - **Send your first WhatsApp message:** `twilio-whatsapp-send-message`
+- **Verify (OTP):** `twilio-verify-send-otp`
+- **Voice AI agents (ConversationRelay):** `twilio-voice-conversation-relay`
 - **Receive incoming messages:** `twilio-messaging-webhooks`
 - **US SMS compliance (A2P 10DLC):** `twilio-compliance-onboarding`
 - **Webhook setup:** `twilio-webhook-architecture`
