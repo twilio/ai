@@ -13,7 +13,7 @@ description: >
 
 **WhatsApp is one channel in Twilio's Messaging platform.** All channels share the same `messages.create()` API — see `twilio-messaging-overview` for the full channel comparison and onboarding sequence.
 
-Twilio routes WhatsApp through the Programmable Messaging API — all numbers use `whatsapp:+E.164` prefix. Two sending modes apply: **free-form** (within 24 hrs of last inbound) and **template** (anytime). Sending free-form outside the window causes silent delivery failure — always check which mode is required.
+Twilio routes WhatsApp through the Programmable Messaging API — all numbers use `whatsapp:+E.164` prefix. Two sending modes apply: **free-form** (within 24 hrs of last inbound) and **template** (anytime). Sending free-form outside the window fails with error 63016 — always check which mode is required.
 
 | Mode | When allowed | Parameters |
 |------|-------------|------------|
@@ -33,7 +33,7 @@ Twilio routes WhatsApp through the Programmable Messaging API — all numbers us
 - SDK: `pip install twilio` / `npm install twilio`
 - Recipient opted in to receive messages from your WhatsApp Business Account
 
-**Testing (sandbox):** Join by texting `join <your-code>` to `+14155238886`. No registration needed — see [Console home > Try it out > Send a WhatsApp message](https://1console.twilio.com/go?to=/account/__account__). Sandbox participants must re-join every 3 days.
+**Testing on a Limited trial:** Open **Try out WhatsApp** from [Console home](https://1console.twilio.com/go?to=/account/__account__), pick a verified number as the tester, and from that phone send `join twilio-trial` to the number shown in the panel (or scan the QR code). Only one recipient can be active at a time. Reconnect to switch recipients.
 
 **Production:** Register a WhatsApp Business sender first — see `twilio-whatsapp-manage-senders`.
 
@@ -146,7 +146,13 @@ const message = await client.messages.create({
 | 63003 | Invalid WhatsApp destination number | Verify number is WhatsApp-enabled and correctly formatted |
 | 63018 | Rate limit exceeded on sender | Reduce send rate; default is 80 MPS |
 | 63020 | Business hasn't accepted Twilio's Meta invitation | Accept invite in Meta Business Manager |
-| N/A | Free-form outside window | Switch to a template message |
+| 63016 | Free-form message sent outside the 24-hour window, or a template sent in `Body` | Send an approved template with `ContentSid` and `ContentVariables` |
+
+---
+
+## Check current facts before quoting them
+
+Prices, country and channel support, registration and approval timelines, throughput limits and error code meanings change often. Before you quote any of these, look them up with the `twilio__search` tool from the twilio-docs MCP server that installs with this plugin, and read the page with `twilio__retrieve`. If the docs and this skill disagree, follow the docs and name the page you used. If the docs server is not available, say the figure comes from this skill and may be out of date.
 
 ---
 
@@ -165,4 +171,4 @@ const message = await client.messages.create({
 - **Channel overview and onboarding guide:** `twilio-messaging-overview`
 - **Register a production WhatsApp sender:** `twilio-whatsapp-manage-senders`
 - **Create and manage message templates:** `twilio-content-template-builder`
-- **Multi-channel conversations with history:** `twilio-conversations-api`
+- **Multi-channel conversations with history:** `twilio-conversation-orchestrator`
