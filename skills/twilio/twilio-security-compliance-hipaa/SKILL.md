@@ -72,7 +72,6 @@ Open a Support ticket through Console to request HIPAA designation for specific 
 
 - **WhatsApp** — Meta does not offer a BAA
 - **SendGrid Email** (including Email in Flex and Verify Email channel)
-- **AI Assistants** (including Voice for AI Assistants)
 - **Verify Fraud Guard**
 - **Conversational Intelligence for Conversations** (only Voice channel is eligible)
 - **Agent Copilot**, **Unified Profiles** in Flex
@@ -128,7 +127,6 @@ Open a Support ticket through Console to request HIPAA designation for specific 
 - **Cannot use WhatsApp for HIPAA workflows** — Meta does not offer a BAA. Applies to all Twilio products (Conversations, Flex, Frontline).
 - **Cannot use SendGrid Email** — Not HIPAA eligible in any context (Verify, Flex, standalone).
 - **Cannot use Verify Fraud Guard or Email channel** — Not eligible. Only SMS, Voice, Push.
-- **Cannot use AI Assistants** — Even with ConversationRelay, AI Assistants integration is not eligible.
 - **Cannot use non-US area codes** — Voice and SMS HIPAA traffic limited to US area codes.
 - **Cannot put PHI in support tickets** — Use SIDs for troubleshooting. Use Console chat, email, or Support Center.
 - **Cannot assume subaccount HIPAA inheritance** — Existing subaccounts must be individually flagged.
