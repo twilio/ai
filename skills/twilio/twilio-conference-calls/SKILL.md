@@ -125,7 +125,7 @@ Put caller on hold → dial new agent into Conference → original agent briefs 
 
 **Python**
 ```python
-def warm_transfer(conference_sid, original_agent_call_sid, new_agent_phone, conference_name):
+def warm_transfer(conference_sid, caller_call_sid, original_agent_call_sid, new_agent_phone, conference_name):
     # Step 1: Put caller on hold (hold = hears music, can't hear agents)
     caller_participant = client.conferences(conference_sid) \
         .participants(caller_call_sid) \
@@ -200,7 +200,7 @@ Supervisor joins the Conference and can speak to the agent only — the caller c
 
 **Python**
 ```python
-def add_coach(conference_sid, supervisor_phone, conference_name):
+def add_coach(conference_sid, agent_call_sid, supervisor_phone, conference_name):
     """Add supervisor as coach — speaks to agent only, caller can't hear."""
     client.calls.create(
         to=supervisor_phone,
