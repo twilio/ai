@@ -217,6 +217,12 @@ Quick summary: Create RCS Sender in Console → complete compliance submission �
 
 ---
 
+## Check current facts before quoting them
+
+Prices, country and channel support, registration and approval timelines, throughput limits and error code meanings change often. Before you quote any of these, look them up with the `twilio__search` tool from the twilio-docs MCP server that installs with this plugin, and read the page with `twilio__retrieve`. If the docs and this skill disagree, follow the docs and name the page you used. If the docs server is not available, say the figure comes from this skill and may be out of date.
+
+---
+
 ## CANNOT
 
 - **Cannot skip A2P registration for US 10DLC** — Mandatory for all senders, no exceptions for small volume
