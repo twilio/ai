@@ -3,12 +3,12 @@
   "owner": {
     "name": "Twilio"
   },
-  "description": "Twilio Developer Kit — Skills + MCP for building with Twilio APIs, voice agents, messaging, and compliance workflows.",
+  "description": "Official Twilio skills and docs MCP server for building messaging, voice, email and verification with AI agents.",
   "plugins": [
     {
       "name": "twilio-developer-kit",
       "source": "./",
-      "description": "Complete set of Twilio skills for Claude Code. Covers Setup, Planner, Product, and Guardrail skills across SMS, Voice, WhatsApp, identity verification, compliance, and 30+ products.",
+      "description": "Build on Twilio from Claude Code. Send SMS, WhatsApp, RCS and email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration. Includes Twilio's skills and the Twilio docs MCP server.",
       "version": "0.3.3",
       "keywords": [
         "twilio",
