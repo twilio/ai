@@ -33,7 +33,7 @@ Twilio routes WhatsApp through the Programmable Messaging API — all numbers us
 - SDK: `pip install twilio` / `npm install twilio`
 - Recipient opted in to receive messages from your WhatsApp Business Account
 
-**Testing (sandbox):** Join by texting `join <your-code>` to `+14155238886`. No registration needed — see [Console > Messaging > Try it out > Send a WhatsApp message](https://console.twilio.com/us1/develop/sms/try-it-out/whatsapp-learn). Sandbox participants must re-join every 3 days.
+**Testing (sandbox):** Join by texting `join <your-code>` to `+14155238886`. No registration needed — see [Console home > Try it out > Send a WhatsApp message](https://1console.twilio.com/go?to=/account/__account__). Sandbox participants must re-join every 3 days.
 
 **Production:** Register a WhatsApp Business sender first — see `twilio-whatsapp-manage-senders`.
 
