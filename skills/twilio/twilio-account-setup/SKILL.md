@@ -104,6 +104,26 @@ curl -X POST "https://api.twilio.com/2010-04-01/Accounts/$TWILIO_ACCOUNT_SID/Cal
   -d "Url=https://webhooks.twilio.com/v1/Voice/Template/voice_speech_recognition"
 ```
 
+Verify and Lookup work on a Limited trial with no setup. Open **Try out Verify** from Console home and copy the shared Verify Service SID from the request it shows. Trial verifications go by SMS (upgraded to RCS when available) or voice. Other channels need an upgrade. Free verifications are used only when a check succeeds.
+
+```bash
+# Verify: send a code
+curl -X POST "https://verify.twilio.com/v2/Services/<shared Verify Service SID>/Verifications" \
+  -u "$TWILIO_ACCOUNT_SID:$TWILIO_AUTH_TOKEN" \
+  --data-urlencode "To=+15558675310" \
+  --data-urlencode "Channel=sms"
+
+# Verify: check the code the user entered
+curl -X POST "https://verify.twilio.com/v2/Services/<shared Verify Service SID>/VerificationCheck" \
+  -u "$TWILIO_ACCOUNT_SID:$TWILIO_AUTH_TOKEN" \
+  --data-urlencode "To=+15558675310" \
+  --data-urlencode "Code=123456"
+
+# Lookup: check a phone number
+curl -X GET "https://lookups.twilio.com/v2/PhoneNumbers/+15558675310" \
+  -u "$TWILIO_ACCOUNT_SID:$TWILIO_AUTH_TOKEN"
+```
+
 Each **Try it out** card in the Console shows the shared number and the available templates. Limited trial sends use Twilio templates with a trial disclaimer, reach only verified numbers, and have daily limits (50 SMS, 50 WhatsApp, 100 emails, 10 minutes per call). Free units expire after 30 days. Upgrade to Full access to keep building.
 
 Limited trial limits:
@@ -111,6 +131,8 @@ Limited trial limits:
 - A2P 10DLC and RCS are not available
 - TwiML `<Record>` and `<Stream>` are not available
 - ConversationRelay is not available
+- Verify channels: SMS (with RCS) and voice only
+- Orchestration products are not available: Conversation Memory, Conversation Orchestrator, Enterprise Knowledge and Conversation Intelligence. All four become free to try after upgrade.
 - Subaccounts: 1
 
 ---
@@ -133,7 +155,7 @@ Some products require explicit activation:
 | Product | How to enable |
 |---------|--------------|
 | Conversations | [Console > Conversations > Manage > Overview](https://console.twilio.com/us1/develop/conversations/manage/overview) > **Enable Conversations** |
-| Verify | [Console > Verify > Services](https://1console.twilio.com/go?to=/account/__account__/us1/verify/services) > **Create new** |
+| Verify | [Console > Verify > Services](https://1console.twilio.com/go?to=/account/__account__/us1/verify/services) > **Create new**. Limited trial: no setup, use the shared service from **Try out Verify** on Console home. |
 | WhatsApp (Try it out) | [Console home > Try it out > Send a WhatsApp message](https://1console.twilio.com/go?to=/account/__account__) |
 | ConversationRelay | [Console > Voice > ConversationRelay](https://console.twilio.com/us1/voice/conversation-relay) > complete onboarding form |
 
