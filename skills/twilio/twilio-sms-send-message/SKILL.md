@@ -188,10 +188,16 @@ For delivery event tracking, set up StatusCallbacks or use `twilio-debugging-obs
 
 ---
 
+## Check current facts before quoting them
+
+Prices, country and channel support, registration and approval timelines, throughput limits and error code meanings change often. Before you quote any of these, look them up with the `twilio__search` tool from the twilio-docs MCP server that installs with this plugin, and read the page with `twilio__retrieve`. If the docs and this skill disagree, follow the docs and name the page you used. If the docs server is not available, say the figure comes from this skill and may be out of date.
+
+---
+
 ## CANNOT
 
 - **Cannot send without E.164 format** — Both `from` and `to` must be `+` followed by country code and number
-- **Cannot send to unverified numbers on trial accounts** — Upgrade to paid or verify recipient numbers first
+- **Cannot send custom messages on a Limited trial** — Limited trial messages go only to verified numbers (up to 5) in your own country, use Twilio templates (template name in `Body`, such as `sms_order_confirmation`) from the shared trial number, and are capped at 50 SMS a day. Upgrade to Full access for your own content and number.
 - **Cannot send MMS outside US, Canada, and Australia** — MMS is only supported on US/CA/AU numbers; for international rich media use WhatsApp
 - **Cannot exceed 1,600 characters per message** — Longer messages are automatically split into segments (each billed separately)
 - **Cannot prevent SMS pumping without a Messaging Service** — Enable SMS pumping protection via Messaging Services to prevent artificial traffic inflation. See `twilio-messaging-services`
