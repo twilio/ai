@@ -91,7 +91,7 @@ When something fails, work through these layers in order:
 
 ### 2. Console Debugger
 
-The [Console Debugger](https://console.twilio.com/us1/monitor/logs/debugger) shows errors and warnings for your account in real time.
+The [Console Debugger](https://1console.twilio.com/go?to=/account/__account__/us1/debugger/event-logs) shows errors and warnings for your account in real time.
 
 Each entry includes:
 - The exact error or warning that occurred
