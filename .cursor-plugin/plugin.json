@@ -10,6 +10,7 @@
   "homepage": "https://www.twilio.com/docs",
   "repository": "https://github.com/twilio/ai",
   "license": "MIT",
+  "category": "developer-tools",
   "keywords": [
     "twilio",
     "api",
