@@ -42,7 +42,7 @@
     "shortDescription": "SMS, voice, email and Verify",
     "longDescription": "Twilio's skills show your coding agent how to build on Twilio. They tell it which API fits the job and what order to set things up in, and they flag the mistakes that stall production launches. Coverage includes SMS, MMS, WhatsApp and RCS messaging, voice calls and IVR, voice AI agents, email, Verify OTP, Lookup, phone numbers, and the A2P 10DLC and toll-free registration that US messaging requires. Your agent loads only short skill summaries at startup and reads a full skill when a task needs it.",
     "developerName": "Twilio",
-    "category": "Engineering & IT",
+    "category": "Developer Tools",
     "capabilities": [
       "Read",
       "Write"
