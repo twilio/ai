@@ -48,6 +48,9 @@
       "Write"
     ],
     "websiteURL": "https://www.twilio.com",
+    "supportURL": "https://www.twilio.com/help/contact",
+    "privacyPolicyURL": "https://www.twilio.com/legal/privacy",
+    "termsOfServiceURL": "https://www.twilio.com/legal/tos",
     "defaultPrompt": [
       "Help me send an SMS notification with delivery tracking",
       "Build me an AI voice agent with Twilio",
