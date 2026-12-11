@@ -204,7 +204,7 @@ Reference Skills:
 - twilio-conversation-orchestrator (if multi-step orchestration needed)
 - twilio-taskrouter-routing (if intelligent routing needed)
 - twilio-debugging-observability (Voice Insights for call quality)
-- twilio-sendgrid-email-send (if post-call summary emails needed)
+- twilio-email-send (if post-call summary emails needed; the default for new email builds, uses Twilio credentials) or twilio-sendgrid-email-send (only if the account already sends with SendGrid, SG.-prefix API key)
 
 Setup Skills:
 - twilio-account-setup — if developer needs help with credentials or account structure
