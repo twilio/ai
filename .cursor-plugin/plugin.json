@@ -1,7 +1,7 @@
 {
   "name": "twilio-developer-kit",
   "displayName": "Twilio Developer Kit",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Build on Twilio from Cursor. Send SMS, WhatsApp, RCS and email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration. Includes Twilio's skills and the Twilio docs MCP server.",
   "author": {
     "name": "Twilio",

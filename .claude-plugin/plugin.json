@@ -1,10 +1,15 @@
 {
   "name": "twilio-developer-kit",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Build on Twilio from Claude Code. Send SMS, WhatsApp, RCS and email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration. Includes Twilio's skills and the Twilio docs MCP server.",
   "author": {
-    "name": "Twilio"
+    "name": "Twilio",
+    "url": "https://www.twilio.com"
   },
+  "homepage": "https://www.twilio.com/docs",
+  "repository": "https://github.com/twilio/ai",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://www.twilio.com/legal/privacy",
   "keywords": [
     "twilio",
     "api",
