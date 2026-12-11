@@ -294,7 +294,7 @@ Product Skills (for custom/advanced implementations):
 - twilio-taskrouter-routing (human escalation routing)
 - twilio-conversation-orchestrator (conversation orchestration)
 - Media Streams via <Connect><Stream> (if custom STT/TTS is needed instead of ConversationRelay; no skill yet, see twilio-voice-conversation-relay for when to choose it)
-- twilio-sendgrid-email-send (post-interaction email summaries)
+- twilio-email-send (post-interaction email summaries; the default for new email builds, uses Twilio credentials) or twilio-sendgrid-email-send (only if the account already sends with SendGrid, SG.-prefix API key)
 
 Setup Skills:
 - twilio-account-setup — if developer needs help with credentials or account structure

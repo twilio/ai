@@ -25,7 +25,7 @@
     "toll-free",
     "compliance",
     "notifications",
-    "two-way-sms",
+    "twilio-email",
     "voice-agent",
     "ai-agents",
     "ivr",

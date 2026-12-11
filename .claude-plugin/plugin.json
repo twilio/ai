@@ -19,6 +19,7 @@
     "whatsapp",
     "voice",
     "email",
+    "twilio-email",
     "sendgrid",
     "messaging",
     "messaging-services",
