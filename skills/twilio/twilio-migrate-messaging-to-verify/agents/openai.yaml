@@ -1,0 +1,10 @@
+interface:
+  display_name: "Migrate OTP to Verify"
+  short_description: "Move a self-built SMS one-time passcode flow from Programmable Messaging to Twilio Verify. Covers Verify Service setup, replacing send and check logic, and a safe cutover."
+  icon_small: "./assets/icon-small.png"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#EF223A"
+  default_prompt: "Help me move my SMS one-time passcode flow to Twilio Verify"
+
+policy:
+  allow_implicit_invocation: true
