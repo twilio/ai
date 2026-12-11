@@ -293,7 +293,7 @@ Product Skills (for custom/advanced implementations):
 - twilio-conversation-intelligence (Conversation Intelligence webhook processing)
 - twilio-taskrouter-routing (human escalation routing)
 - twilio-conversation-orchestrator (conversation orchestration)
-- twilio-media-streams (if custom STT/TTS needed instead of ConversationRelay)
+- Media Streams via <Connect><Stream> (if custom STT/TTS is needed instead of ConversationRelay; no skill yet, see twilio-voice-conversation-relay for when to choose it)
 - twilio-sendgrid-email-send (post-interaction email summaries)
 
 Setup Skills:

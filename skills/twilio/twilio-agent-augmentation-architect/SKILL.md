@@ -203,7 +203,7 @@ Reference Skills:
 - twilio-conversation-memory (if persistent customer context needed)
 - twilio-conversation-orchestrator (if multi-step orchestration needed)
 - twilio-taskrouter-routing (if intelligent routing needed)
-- twilio-voice-insights (for call quality diagnostics)
+- twilio-debugging-observability (Voice Insights for call quality)
 - twilio-sendgrid-email-send (if post-call summary emails needed)
 
 Setup Skills:
