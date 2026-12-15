@@ -7,12 +7,12 @@
   "plugins": [
     {
       "name": "twilio-developer-kit",
+      "displayName": "Twilio",
       "source": "./",
       "description": "Build on Twilio from Claude Code. Send SMS, WhatsApp, RCS and Twilio Email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration. Includes Twilio's skills and the Twilio docs MCP server.",
       "version": "0.3.4",
       "keywords": [
         "twilio",
-        "api",
         "sms",
         "mms",
         "rcs",
@@ -40,7 +40,6 @@
         "enterprise-knowledge",
         "human-handoff",
         "notifications",
-        "alerts",
         "reminders",
         "two-way-sms",
         "marketing",
@@ -70,16 +69,14 @@
         "toll-free-verification",
         "regulatory-bundles",
         "hipaa",
-        "api-keys",
-        "sso",
-        "security",
         "webhooks",
-        "debugging",
         "error-codes",
-        "rate-limits",
-        "reliability",
         "isv",
-        "multi-tenant"
+        "text-messaging",
+        "phone-calls",
+        "delivery-tracking",
+        "status-callbacks",
+        "phone-validation"
       ]
     }
   ]
