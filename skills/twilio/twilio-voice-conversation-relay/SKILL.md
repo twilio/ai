@@ -31,8 +31,8 @@ Caller ←→ Twilio (ASR/TTS) ←→ WebSocket ←→ Your App ←→ LLM
 - For placing calls: see `twilio-voice-outbound-calls`
 
 **Onboarding:** Complete via Console > Voice > ConversationRelay > Onboarding. Select TTS/ASR providers:
-- **TTS:** Deepgram, Amazon Polly, Google Cloud TTS, ElevenLabs
-- **ASR:** Deepgram, Google Cloud STT
+- **TTS:** ElevenLabs (default, recommended), Google, Amazon
+- **STT:** Deepgram, Google
 
 ---
 
@@ -122,19 +122,26 @@ wss.on("connection", (ws) => {
 
 | Type | When | Key fields |
 |------|------|-----------|
-| `connected` | WebSocket opened | `callSid`, `streamSid` |
-| `prompt` | User finished speaking | `voicePrompt` (transcript) |
-| `interrupt` | User interrupted TTS | — |
-| `dtmf` | User pressed keypad key | `digit` |
+| `setup` | Sent immediately after the WebSocket opens | `sessionId`, `callSid`, `from`, `to`, `direction`, `customParameters` (from `<Parameter>`); with `applicationReconnect`: `connectionType`, `reconnectAttempt` |
+| `prompt` | Caller speech transcribed | `voicePrompt`, `lang`, `last`; `turnState` with `includeInPrompt="turn-state"` |
+| `interrupt` | Caller interrupted TTS | `utteranceUntilInterrupt`, `durationUntilInterruptMs` |
+| `dtmf` | Keypress (needs `dtmfDetection="true"`) | `digit` |
+| `info` | Subscribed via `events` (for example `config-updated`) | `name`, `value` |
 | `error` | An error occurred | `description` |
 
 **Sent to Twilio:**
 
 | Type | Purpose | Key fields |
 |------|---------|-----------|
-| `text` | Send TTS response | `token` (text), `last` (bool) |
-| `interrupt` | Stop current TTS | — |
-| `end` | Hang up the call | `reason` |
+| `text` | Speak a response | `token`, `last`; optional `lang`, `interruptible`, `preemptible` |
+| `play` | Play audio from a URL | `source`, `loop`, `interruptible`, `preemptible` |
+| `sendDigits` | Send DTMF to the caller's leg | `digits` (`0-9`, `w`, `#`, `*`) |
+| `language` | Switch TTS and/or STT language | `ttsLanguage`, `transcriptionLanguage`, `hints`, `voice`, providers |
+| `config` | Change settings mid-call | `language`, `session` — see [Dynamic configuration](#dynamic-configuration) |
+| `hints` | Replace STT hints (empty string clears) | `hints` |
+| `end` | Hang up and return to `<Connect action>` | `handoffData` (string; JSON-encode structured data) |
+
+Full field reference: [WebSocket messages](https://www.twilio.com/docs/voice/conversationrelay/websocket-messages). Invalid messages return an `error` (64107); 10 consecutive invalid messages close the socket.
 
 ### Stream LLM Responses Token-by-Token
 
@@ -161,11 +168,12 @@ ws.send(JSON.stringify({ type: "text", token: "", last: true }));
 ```python
 connect.conversation_relay(
     url="wss://yourapp.com/ws/voice",
-    voice="en-US-Neural2-F",
+    tts_provider="ElevenLabs",
+    voice="UgBBYS2sOqTuMpoF3BR0-v4",
     language="en-US",
-    transcription_provider="deepgram",
-    speech_model="nova-2-phonecall",
-    interrupt_by_dtmf=True,
+    transcription_provider="Deepgram",
+    speech_model="nova-3-general",
+    dtmf_detection=True,
 )
 ```
 
@@ -173,13 +181,52 @@ connect.conversation_relay(
 ```node
 connect.conversationRelay({
     url: "wss://yourapp.com/ws/voice",
-    voice: "en-US-Neural2-F",
+    ttsProvider: "ElevenLabs",
+    voice: "UgBBYS2sOqTuMpoF3BR0-v4",
     language: "en-US",
-    transcriptionProvider: "deepgram",
-    speechModel: "nova-2-phonecall",
-    interruptByDtmf: true,
+    transcriptionProvider: "Deepgram",
+    speechModel: "nova-3-general",
+    dtmfDetection: true,
 });
 ```
+
+- **ElevenLabs voice format:** `VOICE_ID-MODEL-SPEED_STABILITY_SIMILARITY` (model and tuning optional). v4 (recommended: `-v4`, `-v4_turbo`) and v3 (`-v3`, `-v3_conversational`) reject `speed` other than 1.0 and don't support SSML — use inline audio tags such as `[whispering]` instead.
+- **Google / Amazon:** set `ttsProvider` and use a voice ID from the [Twilio TTS voices list](https://www.twilio.com/docs/voice/twiml/say/text-speech#available-voices-and-languages).
+- **Invalid provider/voice or provider/model pairs** end the session before the WebSocket connects (error 64101).
+- **Multilingual:** `<Language code="multi">` auto-detects the caller's language (Deepgram STT + ElevenLabs TTS); each `prompt` carries the detected `lang`.
+
+### Smart Turn Detection and Flux
+
+```xml
+<ConversationRelay url="wss://yourapp.com/ws/voice"
+                   turnDetection="true" includeInPrompt="turn-state" partialPrompts="true" />
+```
+
+`turnDetection="true"` uses Twilio's semantics-aware model to decide when the caller has finished speaking, instead of silence alone (tune with `turnMinSilence`, `speechTimeout`, `eotThreshold`). `includeInPrompt="turn-state"` adds `turnState` (`start`/`interim`/`end`) to `prompt` messages; `start` and `interim` need `partialPrompts`. Deepgram `speechModel="flux"` has turn detection built in, so `turnDetection` doesn't apply with it. **Turn Detection is not PCI compliant or HIPAA eligible.**
+
+### Reconnect on WebSocket drop
+
+Set `applicationReconnect="true"` and Twilio keeps the call alive when the socket drops (close codes 1001/1006/1011/1012/1013, or 45 s without a ping response). It buffers up to 500 inbound events (or 10 s of history), reopens the connection to `url` (up to 3 attempts per drop) and replays them. The new `setup` message has `connectionType: "reconnect"`, so key your session state (for example in Redis) on `sessionId` and reload it rather than starting a new conversation. Without the attribute, a drop ends the call with status `failed`. Closing the socket yourself always ends the call; send `end` to hang up deliberately.
+
+### Dynamic configuration
+
+Send a `config` message to change settings without dropping audio. Only the fields you name change.
+
+```json
+{ "type": "config",
+  "language": { "code": "es-ES", "voice": "<VOICE_ID>-v4", "hints": "pago, factura" },
+  "session":  { "ttsLanguage": "es-ES", "transcriptionLanguage": "es-ES", "interruptible": "speech" } }
+```
+
+- **Can change:** `voice`, `ttsProvider`, `transcriptionProvider`, `speechModel`, `hints`, the active TTS/STT language (independently), undeclared languages (declare and switch in one message), and session settings such as `interruptible`, `preemptible`, `dtmfDetection`, `partialPrompts`, `speechTimeout`, `echoPromptFiltering`, `ignoreBackchannel`, `turnDetection`. Tag a single reply with `lang` on `text` messages instead of switching the session.
+- **Can't change (start a new session):** `url`, `welcomeGreeting`, `events`, `intelligenceService`, `conversationConfiguration`, `applicationReconnect`, `partialPromptOnHangup`, `<Failover>`.
+- Subscribe with `events="config-updated"` to receive an `info` message (`name: "configUpdated"`) confirming the settings in effect.
+
+Reference: [Update configuration during a call](https://www.twilio.com/docs/voice/conversationrelay/dynamic-configuration).
+
+### Provider failover
+
+Add one `<Failover />` element inside `<ConversationRelay>` for Twilio's default backup TTS/STT providers on every language, or name specific `<Language>` codes and backups. A backup must be a different provider (or model) from the primary. Failover can't be changed mid-call. See [Provider failover](https://www.twilio.com/docs/voice/conversationrelay/provider-failover).
 
 ---
 
@@ -187,14 +234,15 @@ connect.conversationRelay({
 
 - **No raw audio access** — Text in, text out only. For raw audio, use `<Connect><Stream>` (Media Streams).
 - **Cannot mix with Media Streams** — `<Connect><Stream>` and `<Connect><ConversationRelay>` are mutually exclusive on the same call. No error — one is silently ignored.
-- **No custom STT/TTS engines** — Limited to Deepgram + Google (STT) and Deepgram + Amazon Polly + Google + ElevenLabs (TTS).
-- **No mid-session voice/provider changes** — Voice and provider are set at TwiML time. Only `language` can be switched mid-session via WebSocket message.
-- **No WebSocket auto-reconnection** — If the WebSocket drops, the call disconnects. Implement recovery via `<Connect action>` URL.
+- **No custom STT/TTS engines** — Limited to Deepgram + Google (STT) and ElevenLabs + Google + Amazon (TTS).
+- **Some settings are fixed for the session** — `url`, `welcomeGreeting`, `events`, `intelligenceService`, `conversationConfiguration`, `applicationReconnect`, `partialPromptOnHangup` and `<Failover>` can't change via `config`. Voice, providers, models and language can (see [Dynamic configuration](#dynamic-configuration)).
+- **WebSocket reconnection is opt-in** — Without `applicationReconnect="true"` a dropped socket ends the call (`failed`). Even with it, a close you initiate ends the call, and close codes other than 1001/1006/1011/1012/1013 aren't retried. Otherwise recover by returning new `<Connect><ConversationRelay>` TwiML from the `<Connect action>` URL.
 - **Voice only** — No SMS/messaging support. For omnichannel, use Conversation Orchestrator.
 - **No built-in memory or context** — BYO conversation history and context management.
 - **No LLM integration** — Pure transport layer. You bring your own LLM via the WebSocket server.
 - **No server-side recording via REST API** — `record:true` on the Calls API is silently ignored. Must use `<Start><Recording>` before `<Connect>` in TwiML.
-- **Not PCI compliant with Voice Intelligence v2** — Do not enable `intelligenceService` in PCI workflows.
+- **Turn Detection is not PCI compliant or HIPAA eligible** — Don't set `turnDetection` in PCI/HIPAA workflows. ConversationRelay itself is a HIPAA Eligible Service under a BAA and supports PCI workflows with PCI-compliant providers (not every provider is).
+- **No PCI data in TwiML fields** — Keep it out of `welcomeGreeting`, `hints`, `<Parameter>` values and `handoffData`.
 - **ElevenLabs requires account enablement** — Accounts without ElevenLabs access get error 64101. Voice IDs (not human-readable names) are required.
 - **Cannot use ConversationRelay without onboarding** — Not available immediately on a new account
 - **Cannot use non-TLS WebSocket** — Server must be reachable via `wss://` (TLS required)
@@ -206,3 +254,5 @@ connect.conversationRelay({
 
 - **Place outbound calls:** `twilio-voice-outbound-calls`
 - **Standard IVR without AI:** `twilio-voice-twiml`
+
+**Canonical docs** (checked 2026-12-16): [`<ConversationRelay>` attributes](https://www.twilio.com/docs/voice/twiml/connect/conversationrelay) · [WebSocket messages and error codes](https://www.twilio.com/docs/voice/conversationrelay/websocket-messages) · [Voice configuration](https://www.twilio.com/docs/voice/conversationrelay/voice-configuration) · [Dynamic configuration](https://www.twilio.com/docs/voice/conversationrelay/dynamic-configuration) · [Turn detection](https://www.twilio.com/docs/voice/conversationrelay/turn-detection) · [Provider failover](https://www.twilio.com/docs/voice/conversationrelay/provider-failover) · [Best practices](https://www.twilio.com/docs/voice/conversationrelay/best-practices)
