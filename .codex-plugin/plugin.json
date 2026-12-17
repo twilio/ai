@@ -1,7 +1,7 @@
 {
   "name": "twilio-developer-kit",
-  "version": "0.3.4",
-  "description": "Build on Twilio from Codex. Send SMS, WhatsApp, RCS and Twilio Email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration. Includes Twilio's skills.",
+  "version": "0.3.5",
+  "description": "Send transactional email with Twilio Email. Send SMS, MMS, RCS and WhatsApp messages, track delivery, make voice calls and verify phone numbers. Get help migrating from SendGrid.",
   "author": {
     "name": "Twilio",
     "url": "https://www.twilio.com"
@@ -39,8 +39,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Twilio",
-    "shortDescription": "Send SMS, make calls, send email, verify users",
-    "longDescription": "Twilio's skills show your coding agent how to build on Twilio. They tell it which API fits the job and what order to set things up in, and they flag the mistakes that stall production launches. Coverage includes SMS, MMS, WhatsApp and RCS messaging, voice calls and IVR, voice AI agents, Twilio Email, Verify OTP, Lookup, phone numbers, and the A2P 10DLC and toll-free registration that US messaging requires. Your agent loads only short skill summaries at startup and reads a full skill when a task needs it.",
+    "shortDescription": "Email, SMS, voice, OTP",
+    "longDescription": "Send transactional email with Twilio Email. Send SMS, MMS, RCS and WhatsApp messages, track delivery, make voice calls and verify phone numbers. Get help migrating from SendGrid.",
     "developerName": "Twilio",
     "category": "Developer Tools",
     "capabilities": [
