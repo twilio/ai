@@ -8,7 +8,7 @@
     {
       "name": "twilio-developer-kit",
       "source": "./",
-      "description": "Send transactional email with Twilio Email. Send SMS, MMS, RCS and WhatsApp messages, track delivery, make voice calls and verify phone numbers. Get help migrating from SendGrid. Includes Twilio skills and docs MCP.",
+      "description": "Build transactional email with Twilio Email. Send SMS, MMS, RCS and WhatsApp messages, make voice calls and verify users with one-time codes. Use the included skills and API guides to track delivery or migrate from SendGrid.",
       "version": "0.3.5",
       "author": {
         "name": "Twilio"
