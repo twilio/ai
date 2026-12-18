@@ -8,8 +8,8 @@
     {
       "name": "twilio-developer-kit",
       "source": "./",
-      "description": "Build on Twilio from Cursor. Send SMS, WhatsApp, RCS and Twilio Email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration. Includes Twilio's skills and the Twilio docs MCP server.",
-      "version": "0.3.4",
+      "description": "Build transactional email with Twilio Email. Send SMS, MMS, RCS and WhatsApp messages, make voice calls and verify users with one-time codes. Use the included skills and API guides to track delivery or migrate from SendGrid.",
+      "version": "0.3.5",
       "author": {
         "name": "Twilio"
       }
