@@ -23,7 +23,6 @@
     "phone-numbers",
     "a2p-10dlc",
     "toll-free",
-    "compliance",
     "notifications",
     "twilio-email",
     "transactional-email",
@@ -34,7 +33,8 @@
     "webhooks",
     "sendgrid",
     "twilio",
-    "conversation-memory"
+    "conversation-memory",
+    "conversation-orchestrator"
   ],
   "skills": "./skills/",
   "interface": {
