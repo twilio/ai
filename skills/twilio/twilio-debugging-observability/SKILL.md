@@ -146,7 +146,7 @@ app.post("/debugger", (req, res) => {
     const valid = twilio.validateRequest(
         process.env.TWILIO_AUTH_TOKEN,
         req.headers["x-twilio-signature"],
-        `https://${req.headers.host}${req.originalUrl}`,
+        `https://your-app.example.com${req.originalUrl}`,  // the public URL set in Twilio, not the Host header
         req.body
     );
     if (!valid) return res.status(403).send("Forbidden");
