@@ -219,7 +219,7 @@ app.post("/incoming", (req, res) => {
     const isValid = validateRequest(
         process.env.TWILIO_AUTH_TOKEN,
         req.headers["x-twilio-signature"],
-        `https://${req.headers.host}${req.path}`,
+        `https://your-app.example.com${req.originalUrl}`,  // the public URL set in Twilio, not the Host header
         req.body
     );
     if (!isValid) return res.status(403).send("Forbidden");
