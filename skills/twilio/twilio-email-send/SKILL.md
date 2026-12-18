@@ -1,12 +1,12 @@
 ---
 name: twilio-email-send
 description: >
-  Use when the caller has Twilio credentials (Account SID + Auth Token or
-  API Key SID + Secret) and needs to send email via comms.twilio.com/v1/Emails.
-  This is Twilio-native email — NOT SendGrid. Do NOT use if the caller has a
-  SendGrid API key (SG.-prefix) — use twilio-sendgrid-email-send instead.
-  Covers single sends, batch sends up to 10,000 recipients, Liquid
-  personalization, operation tracking, and error handling.
+  Send transactional email with Twilio Email, such as password resets,
+  receipts, order confirmations, alerts and notifications, through the Twilio
+  Email API (comms.twilio.com/v1/Emails). Send one email or a batch of up to
+  10,000 recipients, personalize content with Liquid templates, and track send
+  status. Get help migrating from SendGrid to Twilio Email. For a SendGrid API
+  key (SG.), use twilio-sendgrid-email-send.
 ---
 
 ## Overview
@@ -44,6 +44,8 @@ The API uses **Basic Authentication** with either:
 - API Key SID + API Key Secret
 
 These are standard Twilio credentials — the same ones used for SMS, Voice, and other Twilio APIs.
+
+**Check credentials before you send.** This skill needs Twilio credentials (Account SID + Auth Token, or API Key SID + Secret) and sends through `comms.twilio.com/v1/Emails`. If the caller has only a SendGrid API key (`SG.`-prefix), stop and use `twilio-sendgrid-email-send` instead.
 
 ---
 
