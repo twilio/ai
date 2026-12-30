@@ -90,26 +90,40 @@ After TaskRouter assigns a worker, dial the agent into the conference:
 **Python**
 ```python
 # Called from your assignment callback or agent connect logic
+def conference_twiml(conference_name, **conference_kwargs):
+    # Build TwiML with the SDK builder so values are XML-escaped; never
+    # interpolate conference_name into a TwiML string.
+    response = VoiceResponse()
+    dial = response.dial()
+    dial.conference(conference_name, **conference_kwargs)
+    return str(response)
+
+
 def connect_agent(conference_name, agent_phone):
     client.calls.create(
         to=agent_phone,
         from_="+15551234567",  # your Twilio number
-        twiml=f'''<Response>
-            <Dial>
-                <Conference>{conference_name}</Conference>
-            </Dial>
-        </Response>''',
+        twiml=conference_twiml(conference_name),
         status_callback="https://yourapp.com/agent-call-status"
     )
 ```
 
 **Node.js**
 ```node
+function conferenceTwiml(conferenceName, conferenceOptions = {}) {
+  // Build TwiML with the SDK builder so values are XML-escaped; never
+  // interpolate conferenceName into a TwiML string.
+  const response = new VoiceResponse();
+  const dial = response.dial();
+  dial.conference(conferenceName, conferenceOptions);
+  return response.toString();
+}
+
 async function connectAgent(conferenceName, agentPhone) {
     await client.calls.create({
         to: agentPhone,
         from: "+15551234567",
-        twiml: `<Response><Dial><Conference>${conferenceName}</Conference></Dial></Response>`,
+        twiml: conferenceTwiml(conferenceName),
         statusCallback: "https://yourapp.com/agent-call-status",
     });
 }
@@ -135,7 +149,7 @@ def warm_transfer(conference_sid, caller_call_sid, original_agent_call_sid, new_
     client.calls.create(
         to=new_agent_phone,
         from_="+15551234567",
-        twiml=f'<Response><Dial><Conference>{conference_name}</Conference></Dial></Response>',
+        twiml=conference_twiml(conference_name),
         status_callback="https://yourapp.com/transfer-agent-status"
     )
 
@@ -169,7 +183,7 @@ def cold_transfer(conference_sid, original_agent_call_sid, new_agent_phone, conf
     client.calls.create(
         to=new_agent_phone,
         from_="+15551234567",
-        twiml=f'<Response><Dial><Conference>{conference_name}</Conference></Dial></Response>'
+        twiml=conference_twiml(conference_name)
     )
 ```
 
@@ -205,14 +219,11 @@ def add_coach(conference_sid, agent_call_sid, supervisor_phone, conference_name)
     client.calls.create(
         to=supervisor_phone,
         from_="+15551234567",
-        twiml=f'''<Response>
-            <Dial>
-                <Conference
-                    coach="{agent_call_sid}"
-                    statusCallback="https://yourapp.com/coach-events"
-                >{conference_name}</Conference>
-            </Dial>
-        </Response>'''
+        twiml=conference_twiml(
+            conference_name,
+            coach=agent_call_sid,
+            status_callback="https://yourapp.com/coach-events",
+        )
     )
 ```
 
@@ -222,11 +233,7 @@ async function addCoach(conferenceSid, supervisorPhone, conferenceName, agentCal
     await client.calls.create({
         to: supervisorPhone,
         from: "+15551234567",
-        twiml: `<Response>
-            <Dial>
-                <Conference coach="${agentCallSid}">${conferenceName}</Conference>
-            </Dial>
-        </Response>`,
+        twiml: conferenceTwiml(conferenceName, { coach: agentCallSid }),
     });
 }
 ```
@@ -247,7 +254,7 @@ def barge_in(conference_sid, supervisor_phone, conference_name):
     client.calls.create(
         to=supervisor_phone,
         from_="+15551234567",
-        twiml=f'<Response><Dial><Conference>{conference_name}</Conference></Dial></Response>'
+        twiml=conference_twiml(conference_name)
     )
 ```
 
