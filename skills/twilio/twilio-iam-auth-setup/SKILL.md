@@ -160,7 +160,7 @@ account = client.api.accounts(os.environ["TWILIO_ACCOUNT_SID"]).update(
 )
 ```
 
-**Important:** Auth Token rotation invalidates all active sessions using that token. Plan the switchover to minimize downtime.
+**Important:** Auth Token rotation breaks AccountSid:AuthToken authentication and webhook signature validation for anything still using the old token; API keys are unaffected. Plan the switchover to minimize downtime.
 
 **API Keys cannot be rotated** — if an API Key is compromised, delete it and create a new one:
 - Console > Account > API keys & tokens > select key > Delete
