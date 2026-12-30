@@ -35,8 +35,8 @@ The Twilio CLI lets you manage Twilio resources, send messages, configure webhoo
 twilio login
 
 # Named profiles for multiple accounts
-twilio profiles:create --account-sid ACxxx --auth-token xxx --profile staging
-# Avoid --auth-token as a plain argument — it will be stored in shell history. Use TWILIO_AUTH_TOKEN env var instead.
+twilio profiles:create staging --account-sid ACxxx
+# Reads the Auth Token from TWILIO_AUTH_TOKEN. Passing --auth-token stores it in shell history.
 twilio profiles:list
 twilio profiles:use staging
 
