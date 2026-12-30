@@ -191,10 +191,14 @@ def process_status(call_sid, call_status):
 
 ### 5. Fallback Chains
 
-When delivery on one channel fails, escalate to the next:
+When delivery on one channel fails, escalate to the next. Do not fall back when the recipient has opted out — stop and record the opt-out:
 
 **Python**
 ```python
+from twilio.base.exceptions import TwilioRestException
+from twilio.twiml.voice_response import VoiceResponse
+
+
 async def send_with_fallback(client, to, message, messaging_service_sid):
     """Try SMS → Voice → Email fallback chain."""
     
@@ -207,14 +211,18 @@ async def send_with_fallback(client, to, message, messaging_service_sid):
         # Wait for delivery confirmation via StatusCallback
         # If undelivered after timeout, fall through to voice
         return {"channel": "sms", "sid": msg.sid}
-    except Exception:
-        pass  # SMS failed, try voice
+    except TwilioRestException as e:
+        if e.code == 21610:  # Recipient opted out
+            return {"channel": "opted_out", "sid": None}
+        # Other SMS failure, try voice
     
     # Fallback to voice
     try:
+        response = VoiceResponse()
+        response.say(message)
         call = client.calls.create(
             to=to, from_="+15551234567",
-            twiml=f"<Response><Say>{message}</Say></Response>",
+            twiml=str(response),
             status_callback="https://yourapp.com/call-status"
         )
         return {"channel": "voice", "sid": call.sid}
@@ -222,7 +230,7 @@ async def send_with_fallback(client, to, message, messaging_service_sid):
         pass  # Voice failed, try email
     
     # Last resort: email
-    # Send email — see twilio-email-send
+    # Send email — see sendgrid-email-send
     return {"channel": "email", "status": "queued"}
 ```
 
