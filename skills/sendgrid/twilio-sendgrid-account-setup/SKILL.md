@@ -10,6 +10,8 @@ description: >
 
 ## Overview
 
+> **Safety:** Confirm with the user before creating or revoking API keys, changing sender or domain authentication, or making other account-level changes. Never print API keys or other secrets.
+
 SendGrid is Twilio's email delivery engine but uses a **completely separate authentication system** — SendGrid API keys (starting with `SG.`) are not Twilio API keys. You cannot use Account SID/Auth Token for SendGrid, and no Twilio MCP tools wrap SendGrid.
 
 ---
