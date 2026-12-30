@@ -72,10 +72,12 @@ Create an OAuth App in the Twilio Console to get a Client ID and Client Secret.
 
 **cURL**
 ```bash
-curl -X POST 'https://oauth.twilio.com/v2/token' \
+# Pass the client secret on stdin so it never appears in the command line or shell history.
+# Set TWILIO_CLIENT_SECRET in your environment first.
+printf '%s' "$TWILIO_CLIENT_SECRET" | curl -X POST 'https://oauth.twilio.com/v2/token' \
   -H 'Content-Type: application/x-www-form-urlencoded' \
   -d 'client_id={ClientID}' \
-  -d 'client_secret={ClientSecret}' \
+  --data-urlencode 'client_secret@-' \
   -d 'grant_type=client_credentials'
 ```
 
