@@ -18,6 +18,8 @@ Every Twilio skill requires an active Twilio account and credentials. This skill
 
 ## Quickstart
 
+> Start with [test credentials](https://www.twilio.com/docs/iam/test-credentials) and the magic test numbers before using live credentials, so early experiments cannot send real messages or incur charges.
+
 ### 1. Sign up
 
 Sign up at [twilio.com/try-twilio](https://www.twilio.com/try-twilio) and verify your email and your personal phone number.
