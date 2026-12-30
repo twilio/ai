@@ -39,6 +39,8 @@ Twilio routes WhatsApp through the Programmable Messaging API — all numbers us
 
 ---
 
+> Note: WhatsApp cannot be exercised with test credentials — the +15005550006 magic number is a From-only SMS test number, so use a real opted-in recipient number (the +15551234567 examples below are placeholders).
+
 ## Quickstart
 
 **Python**
@@ -50,7 +52,7 @@ client = Client(os.environ["TWILIO_ACCOUNT_SID"], os.environ["TWILIO_AUTH_TOKEN"
 
 message = client.messages.create(
     from_="whatsapp:+14155238886",   # Sandbox sender (or your production number)
-    to="whatsapp:+15005550006",      # Must have joined the sandbox
+    to="whatsapp:+15551234567",      # Must have joined the sandbox
     body="Your order has been confirmed."
 )
 
@@ -65,7 +67,7 @@ const client = twilio(process.env.TWILIO_ACCOUNT_SID, process.env.TWILIO_AUTH_TO
 
 const message = await client.messages.create({
     from: "whatsapp:+14155238886",
-    to: "whatsapp:+15005550006",
+    to: "whatsapp:+15551234567",
     body: "Your order has been confirmed.",
 });
 
@@ -85,7 +87,7 @@ Templates are created in Console > Messaging > Content Template Builder and must
 ```python
 message = client.messages.create(
     from_="whatsapp:+14155238886",
-    to="whatsapp:+15005550006",
+    to="whatsapp:+15551234567",
     content_sid="HXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     content_variables='{"1": "March 25", "2": "2:00 PM"}'
 )
@@ -95,7 +97,7 @@ message = client.messages.create(
 ```node
 const message = await client.messages.create({
     from: "whatsapp:+14155238886",
-    to: "whatsapp:+15005550006",
+    to: "whatsapp:+15551234567",
     contentSid: "HXxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     contentVariables: JSON.stringify({ "1": "March 25", "2": "2:00 PM" }),
 });
@@ -109,7 +111,7 @@ Max file size: 16 MB.
 ```python
 message = client.messages.create(
     from_="whatsapp:+14155238886",
-    to="whatsapp:+15005550006",
+    to="whatsapp:+15551234567",
     body="Here is your invoice.",
     media_url=["https://example.com/invoice.pdf"]
 )
@@ -119,7 +121,7 @@ message = client.messages.create(
 ```node
 const message = await client.messages.create({
     from: "whatsapp:+14155238886",
-    to: "whatsapp:+15005550006",
+    to: "whatsapp:+15551234567",
     body: "Here is your invoice.",
     mediaUrl: ["https://example.com/invoice.pdf"],
 });
