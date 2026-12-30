@@ -11,6 +11,8 @@ description: >
 
 ## Overview
 
+> **Safety:** Confirm with the user before changing Organization users or roles, SSO/SCIM settings, or managing accounts. Never print API keys or other secrets.
+
 Every Twilio customer automatically gets an Organization when they sign up (auto-created since May 2024 for new signups; since June 2024 for existing paying customers). An Organization is the top-level container that groups accounts, users, and security policies. The creation has no effect on existing account functionality. Most developers never need to touch it — but as soon as you have multiple accounts, teams, or compliance requirements (SSO, HIPAA), Organization setup becomes essential.
 
 **Hierarchy:** Organization > Accounts > Subaccounts
