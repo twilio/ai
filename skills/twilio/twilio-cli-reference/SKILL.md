@@ -57,8 +57,9 @@ twilio api:core:messages:list --account-sid ACxxx_SUBACCOUNT
 # Search available numbers (US local, area code 415)
 twilio api:core:available-phone-numbers:local:list --country-code US --area-code 415
 
-# Purchase a number
+# Purchase a number — charges the account. Confirm the price with the user first.
 twilio api:core:incoming-phone-numbers:create --phone-number "+14155551234"
+# Agent safety: purchases and sends cost money and cannot be undone. Confirm the recipient, sender, and price with the user before running them.
 
 # List owned numbers
 twilio phone-numbers:list
@@ -78,8 +79,10 @@ twilio api:core:messages:create \
   --from "+14155551234" \
   --to "+14155556789" \
   --body "Your order has shipped."
+# Sends a real message and charges the account. Use test credentials or confirm the recipient first.
 
 # List recent messages
+# Message bodies can contain personal data. Read only what the task needs, and do not paste bodies or phone numbers into logs or chats.
 twilio api:core:messages:list --to "+14155556789" --limit 10
 ```
 
@@ -130,6 +133,7 @@ twilio webhook:invoke http://localhost:3000/sms --type sms
 ```bash
 # Debug logging on any command (logs to stderr)
 twilio api:core:messages:create --from +14155551234 --to +14155556789 --body "test" -l debug
+# Debug output can include request headers. Redact Authorization values and account identifiers before sharing logs.
 
 # Real-time monitoring (requires plugin)
 twilio plugins:install @twilio-labs/plugin-watch
