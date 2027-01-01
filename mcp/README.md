@@ -61,6 +61,19 @@ Add in **Cursor Settings > MCP**:
 codex mcp add twilio-docs --url https://mcp.twilio.com/docs
 ```
 
+### Agent Foundation (a13n)
+
+Twilio is listed as a built-in remote MCP preset in [Agent Foundation (a13n)](https://a13n.dev/integrations/#twilio). Harness UI YAML configuration:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-twilio
+name: Twilio
+transport:
+  url: https://mcp.twilio.com/docs
+```
+
 ### Other MCP-compatible tools
 
 Any tool that supports MCP streamable HTTP transport can connect directly to:
